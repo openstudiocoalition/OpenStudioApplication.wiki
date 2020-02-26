@@ -24,7 +24,6 @@ We are now using [conan](https://conan.io/) to manage build dependencies. To ins
 Install [Visual Studio 2017](https://docs.microsoft.com/en-us/visualstudio/releasenotes/vs2017-relnotes) Professional or Community (free for open source development) - or better yet install [Visual Studio 2019](https://docs.microsoft.com/en-us/visualstudio/releases/2019/release-notes) but make sure to install also 2017 build tools -, [CMake 3.15 or greater](https://cmake.org/download/), and [msysGit](http://msysgit.github.io/).  
 
 
-*NEEDS UPDATE:*
 Set the `PreferredToolArchitecture` environment variable to `x64`, this will use 64 bit compiler tools and performs much better (you may still create 32 bit builds with the 64 bit compiler tools). _Note: Visual Studio 2013 Express does not have the 64-bit compiler tools and will not work._
 
 Clone the OpenStudio repository, launch the CMake GUI, and select the source and build directories.  Configure build options and press generate.  Certain configuration options may require installation of additional dependencies, these are documented below.  After generating, open OpenStudio.sln in the build directory with Visual Studio and choose Build Solution.  
@@ -66,12 +65,16 @@ Clone the OpenStudio repository, launch the CMake GUI, and select the source and
 Clone the OpenStudio repository, create a build directory, and run ccmake:
 
 ```shell
-git clone git@github.com:NREL/OpenStudio.git
+git clone https://github.com/NREL/OpenStudioApplication.git
 cd OpenStudio
 mkdir build
 cd build
-ccmake ..
+ccmake -DCMAKE_BUILD_TYPE=Release ../
 ```
+You can also specify build options using CMake args. For example, if you wanted to build a debug version, you can specify this. 
+
+`ccmake -DCMAKE_BUILD_TYPE=Debug ../`
+
 
 Configure build options and generate.  Certain configuration options may require installation of additional dependencies, these are documented below.  After generating, change directories into the build directory and run `make`.  
 
@@ -92,10 +95,6 @@ Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/
 
 Most developers do not have to worry about building OpenStudio dependencies, the correct dependencies will be downloaded as needed when building the OpenStudio Application project.  Only developers needing to update the version of OpenStudio dependencies or provide dependency builds for new platforms need to read this section.  After new OpenStudio dependencies are built, they are uploaded to Amazon S3 and the `./CMakeLists.txt` file is updated to reference the new packages.
 
-*Note that you will want to select `./meta` as the source directory.  Suggested build directory names are `build` or `super-build`, these names are ignored by git.*
-
 ### Build Qt
 Download pre-built [Qt libraries](https://download.qt.io/official_releases/qt/) or source code *same link*.  More information on building your own QT libraries. https://doc.qt.io/qt-5/build-sources.html 
 
-#### Ubuntu 18.04
-    sudo apt install libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxfixes-dev libxi-dev libxrender-dev libxcb1-dev libx11-xcb-dev libxcb-glx0-dev libicu-dev libdrm-dev libxcomposite-dev libxcursor-dev libxi-dev libxrandr-dev libxtst-dev libdbus-1-dev libfontconfig-dev libpro libnss3-dev libatspi2.0-dev python bison flex gperf ninja-build
