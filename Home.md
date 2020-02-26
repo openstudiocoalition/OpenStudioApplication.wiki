@@ -18,7 +18,8 @@
 * [[OpenStudio-Application-Continuous-Integration-Infrastructure]]
 * [[OpenStudio-Application-Continuous-Integration-Pipelines]]
 
-
+### Release Candidates and Final Release
+* [[Release Process]]
 
 
 
