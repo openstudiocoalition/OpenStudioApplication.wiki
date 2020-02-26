@@ -6,8 +6,6 @@ On your first checkout be sure to initialize submodules, which can be done durin
 
 When pulling new changes to the repository use the commands `git pull --recurse-submodules` and `git submodule update --remote` to update the `./openstudio` checkout.  Use `cd OpenStudioApplication/openstudio && git rev-parse HEAD` to verify that the OpenStudio Core checkout is pointing at the desired SHA.
 
-**Temporary information:** Current this submodule is tracking branch `https://github.com/NREL/OpenStudio/tree/OS_App_killswitch` which will soon replace `NREL/OpenStudio/develop3`.
-
 To build, use the root of the repo when configuring with ccmake.
 
 ```
