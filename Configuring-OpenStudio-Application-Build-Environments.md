@@ -11,7 +11,7 @@ Building OpenStudio Application
 
 <h1> OpenStudio Application </h1>
 
-This is the fastest, most reliable method of getting a working OpenStudio build.  These instructions assume that you have successfully [cloned the OpenStudio Application repository](Using-OpenStudio-with-Git-and-GitHub#cloning-the-repository-to-your-local-computer) already. For these instructions we will refer to the root of the OpenStudio checkout as `.`.
+This is the fastest, most reliable method of getting a working OpenStudio build.  These instructions assume that you have successfully [cloned the OpenStudio Application repository](https://github.com/NREL/OpenStudioApplication/wiki/OpenStudio-Application-and-Initial-Setup) already. For these instructions we will refer to the root of the OpenStudio checkout as `.`.
 
 ## Dependencies
 
