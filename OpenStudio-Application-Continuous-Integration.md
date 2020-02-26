@@ -1,5 +1,6 @@
 OpenStudio Application uses [Jenkins](https://jenkins.io/) as it's Continuous Integration (CI) engine. The CI is responsible for building, testing and deploying packages while integrating with GitHub. This document describes the general workflow for how Jenkins is setup. A separate document discusses the setup of Jenkins and the build machines. 
 
+
 ## Contents
 
 - [Pull Requests](#pull-requests)
@@ -12,7 +13,7 @@ OpenStudio's internally-hosted Jenkins CI uploads packages of OpenStudio, OpenSt
 
 ## Pull Requests
 
-OpenStudio CI automatically builds and tests OpenStudio pull requests[OpenStudio pull requests](https://github.com/NREL/OpenStudioApplication/wiki/OpenStudio-Application-Pull-Requests). These are configured to use a persistent volume to store the Git repo so the CI only needs to build the incremental change (diff) versus rebuilding the entire project. 
+OpenStudio CI automatically builds and tests OpenStudio pull requests [OpenStudio pull requests](https://github.com/NREL/OpenStudioApplication/wiki/OpenStudio-Application-Pull-Requests). These are configured to use a persistent volume to store the Git repo so the CI only needs to build the incremental change (diff) versus rebuilding the entire project. 
 
 ## Nightly Builds
 
