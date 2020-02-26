@@ -7,7 +7,7 @@ OpenStudio Application uses [Jenkins](https://jenkins.io/) as it's Continuous In
 - [Nightly Builds](#nightly-builds)
 - [Uploaded CI Packages](#uploaded-ci-packages)
 - [CI Package Naming Convention](#ci-package-naming-convention)
-- [CI Behavior](#ci-behavior)
+- [CI Jobs](#ci-jobs)
 
 OpenStudio's internally-hosted Jenkins CI uploads packages of OpenStudio, OpenStudio-server, OpenStudio-PAT, DView to S3 and are available at the following folders:
 
