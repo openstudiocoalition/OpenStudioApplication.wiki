@@ -15,6 +15,8 @@
 
 ### Continuous Integration
 * [[OpenStudio Application Continuous Integration]]
+* [[OpenStudio-Application-Continuous-Integration-Infrastructure]]
+* [[OpenStudio-Application-Continuous-Integration-Pipelines]]
 
 
 
