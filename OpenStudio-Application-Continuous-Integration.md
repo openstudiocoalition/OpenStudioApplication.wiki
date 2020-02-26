@@ -1,4 +1,4 @@
-OpenStudio Application uses [Jenkins](https://jenkins.io/) as it's Continuous Integration (CI) engine. The CI is responsible for building, testing and deploying packages while integrating with GitHub. This document describes the general workflow for how Jenkins is setup. A separate document discusses the setup of Jenkins and the build machines. 
+OpenStudio Application uses [Jenkins](https://jenkins.io/) as it's Continuous Integration (CI) engine. The CI is responsible for building, testing and deploying packages while integrating with GitHub. This document describes the general workflow for how Jenkins is setup. Separate wiki pages discuss the Jenkins [Pipelines](https://github.com/NREL/OpenStudioApplication/wiki/OpenStudio-Application-Continuous-Integration-Pipelines) and [Infrastructure](https://github.com/NREL/OpenStudioApplication/wiki/OpenStudio-Application-Continuous-Integration-Infrastructure) in more detail.  
 
 
 ## Contents
@@ -8,8 +8,6 @@ OpenStudio Application uses [Jenkins](https://jenkins.io/) as it's Continuous In
 - [Uploaded CI Packages](#uploaded-ci-packages)
 - [CI Package Naming Convention](#ci-package-naming-convention)
 - [CI Jobs](#ci-jobs)
-
-OpenStudio's internally-hosted Jenkins CI uploads packages of OpenStudio, OpenStudio-server, OpenStudio-PAT, DView to S3 and are available at the following folders:
 
 ## Pull Requests
 
@@ -33,6 +31,6 @@ Package naming examples are as follows:
 
 ## CI Jobs
 
-The CI Jobs are configured using [Jenkins Scripted Pipelines](https://jenkins.io/doc/book/pipeline/syntax/#scripted-pipeline), which use Groovy that is a general-purpose language and is very flexible on how to can script a CI job.  
+The CI Jobs are configured using [Jenkins Scripted Pipelines](https://jenkins.io/doc/book/pipeline/syntax/#scripted-pipeline), which uses [Groovy](https://groovy-lang.org/) that is a general-purpose language and is very flexible on how to can script a CI job.  
 
 The Jenkins CI runs jobs on PRs to target branch and nightly builds only. It can also be configured to run in a different manner (e.g. all commits to all branches) if desired. 
