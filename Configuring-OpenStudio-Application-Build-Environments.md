@@ -66,7 +66,7 @@ Clone the OpenStudio repository, create a build directory, and run ccmake:
 
 ```shell
 git clone https://github.com/NREL/OpenStudioApplication.git
-cd OpenStudio
+cd OpenStudioApplication
 mkdir build
 cd build
 ccmake -DCMAKE_BUILD_TYPE=Release ../
