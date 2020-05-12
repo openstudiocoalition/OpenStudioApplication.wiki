@@ -9,4 +9,8 @@ Note - [OpenStudio](https://github.com/NREL/OpenStudio) (core SDK) is a dependen
 
 Once the correct SDK is configured, you can run the cmake setup. 
 
-` $ cmake ../`
+` $ cmake ../`  
+If that completed successfully you can now build OpenStudioApplication  
+` $ make package `  
+ or if on a multicore machine, you can use parallel via `-j` option to speed up the build  
+` $ make package -j num_cores`
