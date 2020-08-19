@@ -2,6 +2,9 @@
 
 **OpenStudio Application** is a graphical, front-end, cross-platform collection of software tools to support whole building energy modeling using EnergyPlus and advanced daylight analysis using Radiance.
 
+### OpenStudio Application Compatibility Matrix
+ * [[OpenStudio Application Version Compatibility Matrix]]
+
 ### Configuring and Building
  * [[Configuring OpenStudio Application Build Environments]]
 
