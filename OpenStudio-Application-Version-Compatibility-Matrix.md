@@ -1,4 +1,4 @@
-# OpenStudio Application Compatibility Matrix
+# OpenStudio Application Version Compatibility Matrix
 
 See the [OpenStudio SDK Version Compatibility Matrix](https://github.com/NREL/OpenStudio/wiki/OpenStudio-SDK-Version-Compatibility-Matrix) for more information about each OpenStudio SDK release.
 
