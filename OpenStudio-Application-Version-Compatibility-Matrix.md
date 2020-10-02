@@ -4,5 +4,6 @@ See the [OpenStudio SDK Version Compatibility Matrix](https://github.com/NREL/Op
 
 | App Version | OpenStudio  | E+     | Release Date |
 | ----------- | ----------- | ------ | ------------ |
+| v1.1.0      | 3.1.0       | 9.4.0  | 10/X/2020    |
 | v1.0.1      | 3.0.1       | 9.3.0  | 7/8/2020     |
 | v1.0.0      | 3.0.0       | 9.3.0  | 4/27/2020    |
