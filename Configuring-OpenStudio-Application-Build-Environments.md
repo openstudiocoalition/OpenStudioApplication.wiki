@@ -19,6 +19,8 @@ This is the fastest, most reliable method of getting a working OpenStudio build.
 
 We are now using [conan](https://conan.io/) to manage build dependencies. To install conan you need to install python (install version 3 or greater) and `pip install conan` or `sudo pip install conan`, and make sure that your python bin dir is in your path. After that the rest of it should be automatic.
 
+Information on maintaining conan packages for OpenStudio is in [conan-openstudio-ruby](https://github.com/NREL/conan-openstudio-ruby/).
+
 #### Windows
 
 Install [Visual Studio 2017](https://docs.microsoft.com/en-us/visualstudio/releasenotes/vs2017-relnotes) Professional or Community (free for open source development) - or better yet install [Visual Studio 2019](https://docs.microsoft.com/en-us/visualstudio/releases/2019/release-notes) but make sure to install also 2017 build tools -, [CMake 3.15 or greater](https://cmake.org/download/), and [msysGit](http://msysgit.github.io/).  
