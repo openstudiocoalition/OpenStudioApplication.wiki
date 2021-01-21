@@ -21,5 +21,7 @@
 ### Release Candidates and Final Release
 * [[Release Process]]
 
+### Contribution tutorials
 
-
+* [[ Registering a new SDK object in the OSApp (icon and My Model "Library access) ]]
+* [[ Create a mapped network drive in Windows for testing purposes ]]
