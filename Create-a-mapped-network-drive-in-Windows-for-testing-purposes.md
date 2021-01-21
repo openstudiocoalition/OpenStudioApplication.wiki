@@ -1,3 +1,5 @@
+**Note**: I have not yet tested whether I can successfully reproduce any bugs with this method
+
 We occasionally have users reporting issues when using OpenStudio Application on a mapped network drive.
 
 To reproduce locally if you don't already have a mapped network, you can fake one.
