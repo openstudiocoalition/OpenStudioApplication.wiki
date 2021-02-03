@@ -41,7 +41,7 @@ Set the `PreferredToolArchitecture` environment variable to `x64` (this is the d
 
 Clone the OpenStudio repository, launch the CMake GUI, and select the source and build directories.  Configure build options and press generate.  Certain configuration options may require installation of additional dependencies, these are documented below.  After generating, open OpenStudio.sln in the build directory with Visual Studio and choose Build Solution.  
 
-**Note**: Long paths issues have arisen due to some dependencies of openstudio. We recommend cloning the repository to C:\src\OpenStudioApplication for example, and build in C:\src\OpenStudioApplication\build\
+**Note: Long paths issues have arisen due to some dependencies of openstudio. We recommend cloning the repository to `C:\src\OpenStudioApplication` for example, and build in `C:\src\OpenStudioApplication\build\`**
 
 Here are terminal instructions for cloning the repository, but you can achieve the same using your favorite Git GUI (Github for Windows, Atlassian Sourcetree, Gitkraken, to name a few)
 
