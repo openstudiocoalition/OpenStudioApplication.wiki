@@ -23,10 +23,9 @@ Information on maintaining conan packages for OpenStudio is in [conan-openstudio
 
 #### Windows
 
-Install [Visual Studio 2017](https://docs.microsoft.com/en-us/visualstudio/releasenotes/vs2017-relnotes) Professional or Community (free for open source development) - or better yet install [Visual Studio 2019](https://docs.microsoft.com/en-us/visualstudio/releases/2019/release-notes) but make sure to install also 2017 build tools -, [CMake 3.15 or greater](https://cmake.org/download/), and [msysGit](http://msysgit.github.io/).  
+Install [Visual Studio 2019](https://docs.microsoft.com/en-us/visualstudio/releases/2019/release-notes), [CMake 3.15 or greater](https://cmake.org/download/), and [Git for windows](https://git-scm.com/download/win).  
 
-
-Set the `PreferredToolArchitecture` environment variable to `x64`, this will use 64 bit compiler tools and performs much better (you may still create 32 bit builds with the 64 bit compiler tools). _Note: Visual Studio 2013 Express does not have the 64-bit compiler tools and will not work._
+Set the `PreferredToolArchitecture` environment variable to `x64` (this is the default anyways in MSVC 2019), this will use 64 bit compiler tools and performs much better (you may still create 32 bit builds with the 64 bit compiler tools).
 
 Clone the OpenStudio repository, launch the CMake GUI, and select the source and build directories.  Configure build options and press generate.  Certain configuration options may require installation of additional dependencies, these are documented below.  After generating, open OpenStudio.sln in the build directory with Visual Studio and choose Build Solution.  
 
@@ -45,10 +44,14 @@ sudo apt install build-essential git cmake-curses-gui cmake-gui libssl-dev libxt
  
 ----
 
-Install CMake
+Install CMake.
+
+**Note**: this is now an up-to-date PPA from kitware! Refer to the instructions on https://apt.kitware.com/
+
+Old way: manual build:
 
 ```shell
-CMAKE_VERSION=3.15.0 # Update with latest by checking https://cmake.org/download/
+CMAKE_VERSION=3.19.4 # Update with latest by checking https://cmake.org/download/
 wget https://github.com/Kitware/CMake/releases/download/v$CMAKE_VERSION/cmake-$CMAKE_VERSION.tar.gz
 tar xfz cmake-$CMAKE_VERSION.tar.gz
 cd cmake-$CMAKE_VERSION
@@ -83,13 +86,13 @@ Configure build options and generate.  Certain configuration options may require
 ### Building Installer Packages
 
 #### Windows
-Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/3.1.1/QtInstallerFramework-win-x86.exe)
+Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.0.1/QtInstallerFramework-win-x86.exe)
 
 #### Linux
-Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/3.1.1/QtInstallerFramework-linux-x64.run)
+Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.0.1/QtInstallerFramework-linux-x64.run)
 
 #### Mac
-Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/3.1.1/QtInstallerFramework-mac-x64.dmg)
+Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.0.1/QtInstallerFramework-mac-x64.dmg)
 
 ---
 
