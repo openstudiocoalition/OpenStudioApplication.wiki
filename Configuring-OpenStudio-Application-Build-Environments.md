@@ -68,6 +68,9 @@ In CMake-GUI:
 
 ![CMake Configure step](https://raw.githubusercontent.com/openstudiocoalition/OpenStudioApplication/develop/developer/doc/Wiki/CMake-Gui-Configure.png)
 
+**If you haven't set QT_INSTALL_DIR before the first configure, an error will be noted**. Locate the `QT_INSTALL_DIR` variable in the list **after ticking the "Advanced" box next to the search bar**, and fill it up with the path to where you have installed Qt. For eg, on Windows with `aqtinstall` instructions given above, it would be `C:\src\OpenStudioApplication\build\Qt-install\5.15.0\msvc2019_64`. Then hit configure again.
+
+
 #### Linux
 
 Ubuntu Bionic 18.04 is the primary version of Linux supported.  To install build dependencies:
