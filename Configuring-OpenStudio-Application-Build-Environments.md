@@ -68,8 +68,11 @@ In CMake-GUI:
 
 ![CMake Configure step](https://raw.githubusercontent.com/openstudiocoalition/OpenStudioApplication/develop/developer/doc/Wiki/CMake-Gui-Configure.png)
 
-**If you haven't set QT_INSTALL_DIR before the first configure, an error will be noted**. Locate the `QT_INSTALL_DIR` variable in the list **after ticking the "Advanced" box next to the search bar**, and fill it up with the path to where you have installed Qt. For eg, on Windows with `aqtinstall` instructions given above, it would be `C:\src\OpenStudioApplication\build\Qt-install\5.15.0\msvc2019_64`. Then hit configure again.
+**If you haven't set QT_INSTALL_DIR before the first configure, an error will be noted**. Locate the `QT_INSTALL_DIR` variable in the list **after ticking the "Advanced" box next to the search bar**, and fill it up with the path to where you have installed Qt. For eg, on Windows with `aqtinstall` instructions given above, it would be `C:\src\OpenStudioApplication\build\Qt-install\5.15.0\msvc2019_64`. **Then hit configure again**.
 
+![CMake QT_INSTALL_DIR](https://raw.githubusercontent.com/openstudiocoalition/OpenStudioApplication/develop/developer/doc/Wiki/Cmake-QT_INSTALL_DIR.png)
+
+Tweaks options as needed, hit configure until you can click "Generate". When Generating is done, you can open the solution placed in `./build` in Microsoft Visual Studio 2019.
 
 #### Linux
 
