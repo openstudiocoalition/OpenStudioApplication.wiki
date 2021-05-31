@@ -66,7 +66,7 @@ A special case are the `alwaysOnDiscreteSchedule` (and related alwaysOff / Conti
 
 Here's an example of creating an object, and cleaning up the always on discrete schedule it'll create in its constructor to replace it with the `hvac_library.osm` one
 
-```
+```ruby
 require 'openstudio'
 
 include OpenStudio::Model
