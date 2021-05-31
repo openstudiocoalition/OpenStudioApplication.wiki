@@ -38,7 +38,7 @@ You do this by editing [src/openstudio_lib/MainRightColumnController.cpp](https:
 
 ```c++
   // Show under 'My Model'
-  myModelList->addModelObjectType(IddObjectType::OS_ObWaterUse_Equipment, "Water Use Equipment"); // second param is the display name
+  myModelList->addModelObjectType(IddObjectType::OS_WaterUse_Equipment, "Water Use Equipment"); // second param is the display name
 
   // Show under `Library`
   libraryWidget->addModelObjectType(IddObjectType::OS_WaterUse_Equipment, "Water Use Equipment");
@@ -48,7 +48,7 @@ You do this by editing [src/openstudio_lib/MainRightColumnController.cpp](https:
 Note that things are displayed in reverse order as they are defined.
  
 
-## Tweaking the fields displayed in the MainRightColumnController when editing an object
+## Tweaking the fields displayed in the `MainRightColumnController` when editing an object
 
 You can hide, or lock any fields on the object by editing [src/openstudio_lib/library/OpenStudioPolicy.xml](https://github.com/openstudiocoalition/OpenStudioApplication/blob/develop/src/openstudio_lib/library/OpenStudioPolicy.xml)
 
@@ -61,3 +61,52 @@ You should use the ruby bindings to add your object to the library. This is is t
 Note: when dragging an object from "Library" to your model, the `clone` method is called, so it will pull resources objects such as curves and schedules with it (along with any custom logic implemented in the `clone` method for that class)
 
 A special case are the `alwaysOnDiscreteSchedule` (and related alwaysOff / Continuous ones). To avoid ending up with a ton of different versions in your model when dragging multiple library objects, please after adding your ModelObject to the hvac_library, delete these objects and replace them with the special ones we defined atop the hvac_library file such as `Always On Discrete hvac_library`.
+
+### Example script
+
+Here's an example of creating an object, and cleaning up the always on discrete schedule it'll create in its constructor to replace it with the `hvac_library.osm` one
+
+```
+require 'openstudio'
+
+include OpenStudio::Model
+
+# Helper to load a model in one line
+# It will raise if the path (or the model) isn't valid
+#
+# @param path [String] The path to the osm
+# @return [OpenStudio::Model::Model] the resulting model.
+def osload(path)
+  translator = OpenStudio::OSVersion::VersionTranslator.new
+  ospath = OpenStudio::Path.new(path)
+  model = translator.loadModel(ospath)
+  if model.empty?
+      raise "Path '#{path}' is not a valid path to an OpenStudio Model"
+  else
+      model = model.get
+  end
+  return model
+end
+
+m = osload('hvac_library.osm')
+
+alwaysOn = m.getScheduleConstantByName("Always On Discrete hvac_library").get
+
+fan = FanComponentModel.new(m)
+
+fan.setName('FanComponentModel')
+
+# Availability Schedule Name: Required Object
+fan.setAvailabilitySchedule(alwaysOn)
+
+# Do more stuff....
+
+
+# Remove the alwaysOn it created by default, and the schedule type lim
+sch = m.getScheduleConstantByName("Always On Discrete").get
+sch_lim = sch.scheduleTypeLimits.get
+sch_lim.remove()
+sch.remove()
+
+m.save('hvac_library.osm', true)
+```
