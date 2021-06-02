@@ -1,7 +1,8 @@
 > [Wiki](Home) ▸ **Configuring OpenStudio Application Build Environments**
 
 ## Contents
-Building OpenStudio Application
+
+**Building OpenStudio Application**:
 - [Windows](#windows)
 - [Linux](#linux)
 - [Mac](#mac)
@@ -44,9 +45,9 @@ aqt install --outputdir ./build/Qt-install/ 5.15.0 windows desktop win64_msvc201
 ```
 
 
-#### Windows
+## Windows
 
-Install [Visual Studio 2019](https://docs.microsoft.com/en-us/visualstudio/releases/2019/release-notes), [CMake 3.15 or greater](https://cmake.org/download/) (prefer latest, 3.19.4 as of this writing), and [Git for windows](https://git-scm.com/download/win). Install **conan** (see section above), and optionally QtIFW (to build installers, see section below).  
+Install [Visual Studio 2019](https://docs.microsoft.com/en-us/visualstudio/releases/2019/release-notes), [CMake 3.15 or greater](https://cmake.org/download/) (prefer latest, 3.20.3 as of this writing), and [Git for windows](https://git-scm.com/download/win). Install **conan** (see section above), and optionally QtIFW (to build installers, see section below).  
 
 Set the `PreferredToolArchitecture` environment variable to `x64` (this is the default anyways in MSVC 2019), this will use 64 bit compiler tools and performs much better (you may still create 32 bit builds with the 64 bit compiler tools).
 
@@ -85,7 +86,7 @@ In CMake-GUI:
 
 Tweaks options as needed, hit configure until you can click "Generate". When Generating is done, you can open the solution placed in `./build` in Microsoft Visual Studio 2019.
 
-#### Linux
+## Linux
 
 Ubuntu Bionic 18.04 is the primary version of Linux supported.  To install build dependencies:
 
@@ -102,12 +103,12 @@ sudo apt install build-essential git cmake-curses-gui cmake-gui libssl-dev libxt
 
 Install CMake.
 
-**Note**: this is now an up-to-date PPA from kitware! Refer to the instructions on https://apt.kitware.com/
+**Note**: there is now an up-to-date PPA from kitware! Refer to the instructions on https://apt.kitware.com/. Prefer this method!
 
 Old way: manual build:
 
 ```shell
-CMAKE_VERSION=3.19.4 # Update with latest by checking https://cmake.org/download/
+CMAKE_VERSION=3.20.3 # Update with latest by checking https://cmake.org/download/
 wget https://github.com/Kitware/CMake/releases/download/v$CMAKE_VERSION/cmake-$CMAKE_VERSION.tar.gz
 tar xfz cmake-$CMAKE_VERSION.tar.gz
 cd cmake-$CMAKE_VERSION
@@ -116,7 +117,8 @@ make -j$(nproc)
 sudo make install
 ```
   
-#### Mac
+## Mac
+
 Install Xcode and [CMake](https://cmake.org/download/).
 
 Clone the OpenStudio repository, launch the CMake GUI, and select the source and build directories.  Configure build options and press generate.  Certain configuration options may require installation of additional dependencies, these are documented below. After generating, change directories into the build directory and run `make -j$(nproc)`.
@@ -139,23 +141,14 @@ You can also specify build options using CMake args. For example, if you wanted 
 
 Configure build options and generate.  Certain configuration options may require installation of additional dependencies, these are documented below.  After generating, change directories into the build directory and run `make`.  
 
-### Building Installer Packages
+## Building Installer Packages
 
-#### Windows
-Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.0.1/QtInstallerFramework-win-x86.exe)
+### Windows
 
-#### Linux
-Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.0.1/QtInstallerFramework-linux-x64.run)
+Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.1.1/QtInstallerFramework-windows-x86-4.1.1.exe)
 
-#### Mac
-Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.0.1/QtInstallerFramework-mac-x64.dmg)
+### Linux
+Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.1.1/QtInstallerFramework-linux-x64-4.1.1.run)
 
----
-
-<h1>OpenStudio Dependencies</h1>
-
-Most developers do not have to worry about building OpenStudio dependencies, the correct dependencies will be downloaded as needed when building the OpenStudio Application project.  Only developers needing to update the version of OpenStudio dependencies or provide dependency builds for new platforms need to read this section.  After new OpenStudio dependencies are built, they are uploaded to Amazon S3 and the `./CMakeLists.txt` file is updated to reference the new packages.
-
-### Build Qt
-Download pre-built [Qt libraries](https://download.qt.io/official_releases/qt/) or source code *same link*.  More information on building your own QT libraries. https://doc.qt.io/qt-5/build-sources.html 
-
+### Mac
+Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.1.1/QtInstallerFramework-macOS-x86_64-4.1.1.dmg)
