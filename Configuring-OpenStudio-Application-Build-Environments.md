@@ -23,7 +23,18 @@ Information on maintaining conan packages for OpenStudio is in [conan-openstudio
 
 #### Qt
 
-We are no longer downloading Qt via CMake, and you will need to install Qt 5.15 LTS manually via the [online installer](https://www.qt.io/download-qt-installer?hsCtaTracking=99d9dd4f-5681-48d2-b096-470725510d34%7C074ddad0-fdef-4e53-8aa8-5e8a876d6ab4) or via an automated tool such as [aqtinstall](https://github.com/miurahr/aqtinstall) (Note that by using this tool, you agree to the Qt License agreement)
+We are no longer downloading Qt via CMake, and you will need to install Qt 5.15 LTS manually via the [online installer](https://www.qt.io/download-qt-installer?hsCtaTracking=99d9dd4f-5681-48d2-b096-470725510d34%7C074ddad0-fdef-4e53-8aa8-5e8a876d6ab4) or via an automated tool such as [aqtinstall](https://github.com/miurahr/aqtinstall) (Note that by using this tool, you agree to the Qt License agreement).
+
+**Using the Online Installer**:
+
+Install the open source edition of Qt via the [online installer](https://www.qt.io/download-qt-installer). You will need to register for a free account on Qt's website too.
+
+In the installer: make sure to select Qt 5.15.0 with the "Desktop XXX 64 bit" (eg: msvc, gcc) + "Qt WebEngine" + "Qt WebGL Streaming Plugin" at least. While you're at it, under "Developer and Designer Tools", tick the "Qt Installer Framework 4.1" (or whichever version is current) so you can build installer packages. Here is an example for an Ubuntu machine:
+
+![Qt Online Installer Options](https://raw.githubusercontent.com/openstudiocoalition/OpenStudioApplication/develop/developer/doc/Wiki/Qt-online-installer-options.png)
+
+**Using aqtinstall**:
+
 The best source for `aqtinstall` is the Github Actions workflow we use (cf [app_build.yml](https://github.com/openstudiocoalition/OpenStudioApplication/blob/9a789ff845aeb7911e24f535b90451f38c6408a1/.github/workflows/app_build.yml#L425-L426)), but as an example for windows:
 
 ```
