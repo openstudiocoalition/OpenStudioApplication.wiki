@@ -64,3 +64,5 @@ Do the same for all fields. Then Save the file, and send it back to me (or commi
 Add a new entry in [src/openstudio_lib/CMakeLists.txt](https://github.com/openstudiocoalition/OpenStudioApplication/blob/33e9d3a0a660cc850a2e5ff0c590254ae5e2ea8e/src/openstudio_lib/CMakeLists.txt#L710-L722) for a new TS file by naming it with the target locale (eg: `fr` for French, `el` for Greek, etc). Then rebuild the project. A new TS file will be generated for you in `<root>/translations/`.
 
 You will also want to edit `src/openstudio_lib/MainMenu.hpp` and `src/openstudio_lib/MainMenu.cpp` to connect some buttons to load the target language.
+
+An example of such a commit can be found in https://github.com/openstudiocoalition/OpenStudioApplication/commit/f7ee282a3c85fa09dc11dfadcdbc115e06281829
