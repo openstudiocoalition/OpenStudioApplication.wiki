@@ -15,18 +15,13 @@ This is a proof of concept, and we're hoping to extend it later to the full Open
 | English       | en          | default                | X                  |
 | French        | fr          | Julien Marrec          | X                  |
 | Spanish       | es          | Luis Lara              | X                  |
-| Arabic        | ar          | Sherif Sabr            |                    |
-| Hebrew        | he          | Michael Levy           |                    |
-| Farsi-Persian | fa          | Maedeh Mohit           |                    |
-| Italian       | it          | Carlo Bianchi          |                    |
 | Chinese       | zh_CN       | Mingbo Peng            | X                  |
 | Greek         | el          | Alex Vlachokostas      | X                  |
 | Polish        | pl          | Bartłomiej Tokarzewski | X                  |
 | Catalan       | ca          | Adrià González         | X                  |
-| Hindi         | hi          | Gurneet Singh          |                    |
-| Vietnamese    | vi          | TranhVu Tran           |                    |
-| Japanese      | ja          | Ken Takahashi          |                    |
-| German        | de          | Philipp Bruggmann      |                    |
+| Hindi         | hi          | Gurneet Singh          | In Progress        |
+| Farsi-Persian | fa          | Maedeh Mohit           | In Progress        |
+
 
 ## Internationalization with Qt
 
