@@ -19,8 +19,8 @@ This is a proof of concept, and we're hoping to extend it later to the full Open
 | Greek         | el          | Alex Vlachokostas      | X                  |
 | Polish        | pl          | Bartłomiej Tokarzewski | X                  |
 | Catalan       | ca          | Adrià González         | X                  |
+| Farsi-Persian | fa          | Maedeh Mohit           | X                  |
 | Hindi         | hi          | Gurneet Singh          | In Progress        |
-| Farsi-Persian | fa          | Maedeh Mohit           | In Progress        |
 
 
 ## Internationalization with Qt
