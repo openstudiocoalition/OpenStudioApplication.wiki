@@ -22,7 +22,7 @@ This is a proof of concept, and we're hoping to extend it later to the full Open
 | Farsi-Persian | fa          | Maedeh Mohit           | X                  |
 | Hindi         | hi          | Gurneet Singh          | X                  |
 | Japanese      | ja          | Ken Takahashi          | X                  |
-
+| Italian       | it          | Carmine Andrea Rago    | X                  |
 
 ## Internationalization with Qt
 
