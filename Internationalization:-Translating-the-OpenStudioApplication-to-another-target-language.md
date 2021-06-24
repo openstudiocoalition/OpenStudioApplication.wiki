@@ -20,7 +20,8 @@ This is a proof of concept, and we're hoping to extend it later to the full Open
 | Polish        | pl          | Bartłomiej Tokarzewski | X                  |
 | Catalan       | ca          | Adrià González         | X                  |
 | Farsi-Persian | fa          | Maedeh Mohit           | X                  |
-| Hindi         | hi          | Gurneet Singh          | In Progress        |
+| Hindi         | hi          | Gurneet Singh          | X                  |
+| Japanese      | ja          | Ken Takahashi          | X                  |
 
 
 ## Internationalization with Qt
