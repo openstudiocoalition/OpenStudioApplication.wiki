@@ -24,6 +24,7 @@ This is a proof of concept, and we're hoping to extend it later to the full Open
 | Japanese      | ja          | Ken Takahashi          | X                  |
 | Italian       | it          | Carmine Andrea Rago    | X                  |
 | German        | de          | Philipp Bruggmann      | X                  |
+| Vietnamese    | vi          | ThanhVu Tran           | X                  |
 
 ## Internationalization with Qt
 
