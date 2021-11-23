@@ -25,3 +25,6 @@
 
 * [[ Registering a new SDK object in the OSApp ]]
 * [[ Create a mapped network drive in Windows for testing purposes ]]
+
+### Advanced Build and Debugging
+* [[Advanced Build and Debugging]]
