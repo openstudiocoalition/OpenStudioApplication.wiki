@@ -25,6 +25,7 @@ This is a proof of concept, and we're hoping to extend it later to the full Open
 | Italian       | it          | Carmine Andrea Rago    | X                  |
 | German        | de          | Philipp Bruggmann      | X                  |
 | Vietnamese    | vi          | ThanhVu Tran           | X                  |
+| Hebrew        | he          | Michael Levy           | X                  |
 
 ## Internationalization with Qt
 
