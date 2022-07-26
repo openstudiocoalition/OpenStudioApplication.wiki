@@ -1,6 +1,7 @@
 # OpenStudio Application Version Compatibility Matrix
 
-See the [OpenStudio SDK Version Compatibility Matrix](https://github.com/NREL/OpenStudio/wiki/OpenStudio-SDK-Version-Compatibility-Matrix) for more information about each OpenStudio SDK release. You can also refer to the [OpenStudio SketchUp Plug-in Version Compatibility Matrix](https://github.com/openstudiocoalition/openstudio-sketchup-plugin/wiki/OpenStudio-SketchUp-Plug-in-Wiki#openstudio-sketchup-plug-in-version-compatibility-matrix) for information about compatible openstudio-sketchup-plugin.
+* See the [OpenStudio SDK Version Compatibility Matrix](https://github.com/NREL/OpenStudio/wiki/OpenStudio-SDK-Version-Compatibility-Matrix) for more information about each OpenStudio SDK release. 
+* See the [OpenStudio SketchUp Plug-in Version Compatibility Matrix](https://github.com/openstudiocoalition/openstudio-sketchup-plugin/wiki/OpenStudio-SketchUp-Plug-in-Wiki#openstudio-sketchup-plug-in-version-compatibility-matrix) for information about compatible openstudio-sketchup-plugin.
 
 | App Version | OpenStudio  | E+      | Release Date |
 | ----------- | ----------- | ------- | ------------ |
