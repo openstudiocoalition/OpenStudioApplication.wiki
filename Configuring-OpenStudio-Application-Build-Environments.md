@@ -24,13 +24,13 @@ Information on maintaining conan packages for OpenStudio is in [conan-openstudio
 
 #### Qt
 
-We are no longer downloading Qt via CMake, and you will need to install Qt 5.15 LTS manually via the [online installer](https://www.qt.io/download-qt-installer?hsCtaTracking=99d9dd4f-5681-48d2-b096-470725510d34%7C074ddad0-fdef-4e53-8aa8-5e8a876d6ab4) or via an automated tool such as [aqtinstall](https://github.com/miurahr/aqtinstall) (Note that by using this tool, you agree to the Qt License agreement).
+We are no longer downloading Qt via CMake, and you will need to install Qt 6.6.1 manually via the [online installer](https://www.qt.io/download-qt-installer?hsCtaTracking=99d9dd4f-5681-48d2-b096-470725510d34%7C074ddad0-fdef-4e53-8aa8-5e8a876d6ab4) or via an automated tool such as [aqtinstall](https://github.com/miurahr/aqtinstall) (Note that by using this tool, you agree to the Qt License agreement).
 
 **Using the Online Installer**:
 
 Install the open source edition of Qt via the [online installer](https://www.qt.io/download-qt-installer). You will need to register for a free account on Qt's website too.
 
-In the installer: make sure to select Qt 5.15.0 with the "Desktop XXX 64 bit" (eg: msvc, gcc) + "Qt WebEngine" + "Qt WebGL Streaming Plugin" at least. While you're at it, under "Developer and Designer Tools", tick the "Qt Installer Framework 4.1" (or whichever version is current) so you can build installer packages. Here is an example for an Ubuntu machine:
+In the installer: make sure to select Qt 6.6.1 with the "Desktop XXX 64 bit" (eg: msvc, gcc) + "Qt WebEngine" + "Qt 5 Compatibility Module" at least. While you're at it, under "Developer and Designer Tools", tick the "Qt Installer Framework 4.1" (or whichever version is current) so you can build installer packages. Here is an example for an Ubuntu machine:
 
 ![Qt Online Installer Options](https://raw.githubusercontent.com/openstudiocoalition/OpenStudioApplication/develop/developer/doc/Wiki/Qt-online-installer-options.png)
 
@@ -41,7 +41,7 @@ The best source for `aqtinstall` is the Github Actions workflow we use (cf [app_
 ```
 cd C:\src\OpenStudioApplication
 pip3 install aqtinstall
-aqt install --outputdir ./build/Qt-install/ 5.15.0 windows desktop win64_msvc2019_64 -m qtwebengine qtwebglplugin
+aqt install --outputdir ./build/Qt-install/ 6.6.1 windows desktop win64_msvc2019_64 -m qtwebengine qtwebglplugin
 ```
 
 
