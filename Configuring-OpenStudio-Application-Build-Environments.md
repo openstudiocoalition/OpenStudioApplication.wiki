@@ -24,15 +24,13 @@ Information on maintaining conan packages for OpenStudio is in [conan-openstudio
 
 #### Qt
 
-We are no longer downloading Qt via CMake, and you will need to install Qt 6.6.1 manually via the [online installer](https://www.qt.io/download-qt-installer?hsCtaTracking=99d9dd4f-5681-48d2-b096-470725510d34%7C074ddad0-fdef-4e53-8aa8-5e8a876d6ab4) or via an automated tool such as [aqtinstall](https://github.com/miurahr/aqtinstall) (Note that by using this tool, you agree to the Qt License agreement).
+We are no longer downloading Qt via CMake, and you will need to install Qt 6.6.1 manually via the [online installer](https://www.qt.io/download-qt-installer) or via an automated tool such as [aqtinstall](https://github.com/miurahr/aqtinstall) (Note that by using this tool, you agree to the Qt License agreement).
 
 **Using the Online Installer**:
 
 Install the open source edition of Qt via the [online installer](https://www.qt.io/download-qt-installer). You will need to register for a free account on Qt's website too.
 
-In the installer: make sure to select Qt 6.6.1 with the "Desktop XXX 64 bit" (eg: msvc, gcc) + "Qt WebEngine" + "Qt 5 Compatibility Module" at least. While you're at it, under "Developer and Designer Tools", tick the "Qt Installer Framework 4.1" (or whichever version is current) so you can build installer packages. Here is an example for an Ubuntu machine:
-
-![Qt Online Installer Options](https://raw.githubusercontent.com/openstudiocoalition/OpenStudioApplication/develop/developer/doc/Wiki/Qt-online-installer-options.png)
+In the installer: make sure to select Qt 6.6.1 with the "Desktop XXX 64 bit" (eg: msvc, gcc) + "Qt WebEngine" + +"Qt Positioning" + "Qt 5 Compatibility Module" at least. While you're at it, under "Developer and Designer Tools", tick the "Qt Installer Framework 4.6" (or whichever version is current) so you can build installer packages. 
 
 **Using aqtinstall**:
 
@@ -88,7 +86,7 @@ Tweaks options as needed, hit configure until you can click "Generate". When Gen
 
 ## Linux
 
-Ubuntu Bionic 18.04 is the primary version of Linux supported.  To install build dependencies:
+Ubuntu 22.04 is the primary version of Linux supported.  To install build dependencies:
 
 
 ```shell
@@ -97,6 +95,9 @@ sudo apt install build-essential git cmake-curses-gui cmake-gui libssl-dev libxt
     libdbus-glib-1-dev libglib2.0-dev libfontconfig1-dev libxi-dev libxrender-dev \
     libgeographic-dev libicu-dev chrpath bison libffi-dev libgdbm-dev libqdbm-dev \
     libreadline-dev libyaml-dev libharfbuzz-dev libgmp-dev patchelf python-pip
+
+mesa-common-dev libglu1-mesa-dev patchelf ninja-build libxkbcommon-x11-dev libgl1-mesa-dev chrpath
+
 ```
  
 ----
