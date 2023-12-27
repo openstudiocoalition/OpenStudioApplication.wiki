@@ -36,18 +36,18 @@ In the installer: make sure to select Qt 6.6.1 with the "Desktop XXX 64 bit" (eg
 
 **Using aqtinstall**:
 
-The best source for `aqtinstall` is the Github Actions workflow we use (cf [app_build.yml](https://github.com/openstudiocoalition/OpenStudioApplication/blob/9a789ff845aeb7911e24f535b90451f38c6408a1/.github/workflows/app_build.yml#L425-L426)), but as an example for windows:
+The best source for `aqtinstall` is the Github Actions workflow we use (cf [app_build.yml](https://github.com/openstudiocoalition/OpenStudioApplication/blob/develop/.github/workflows/app_build.yml#L480)), but as an example for windows:
 
 ```
 cd C:\src\OpenStudioApplication
 pip3 install aqtinstall
-aqt install --outputdir ./build/Qt-install/ 6.6.1 windows desktop win64_msvc2019_64 -m qtwebengine qtwebglplugin
+aqt install --outputdir ./build/Qt-install/ 6.6.1 windows desktop win64_msvc2019_64 -m qtwebchannel qtwebengine qtwebview qt5compat qtpositioning
 ```
 
 
 ## Windows
 
-Install [Visual Studio 2019](https://docs.microsoft.com/en-us/visualstudio/releases/2019/release-notes), [CMake 3.15 or greater](https://cmake.org/download/) (prefer latest, 3.20.3 as of this writing), and [Git for windows](https://git-scm.com/download/win). Install **conan** (see section above), and optionally QtIFW (to build installers, see section below).  
+Install [Visual Studio 2019](https://docs.microsoft.com/en-us/visualstudio/releases/2019/release-notes), [CMake 3.15 or greater](https://cmake.org/download/) (prefer latest, 3.28.1 as of this writing), and [Git for windows](https://git-scm.com/download/win). Install **conan** (see section above), and optionally QtIFW (to build installers, see section below).  
 
 Set the `PreferredToolArchitecture` environment variable to `x64` (this is the default anyways in MSVC 2019), this will use 64 bit compiler tools and performs much better (you may still create 32 bit builds with the 64 bit compiler tools).
 
@@ -80,7 +80,7 @@ In CMake-GUI:
 
 ![CMake Configure step](https://raw.githubusercontent.com/openstudiocoalition/OpenStudioApplication/develop/developer/doc/Wiki/CMake-Gui-Configure.png)
 
-**If you haven't set QT_INSTALL_DIR before the first configure, an error will be noted**. Locate the `QT_INSTALL_DIR` variable in the list **after ticking the "Advanced" box next to the search bar**, and fill it up with the path to where you have installed Qt. For eg, on Windows with `aqtinstall` instructions given above, it would be `C:\src\OpenStudioApplication\build\Qt-install\5.15.0\msvc2019_64`. **Then hit configure again**.
+**If you haven't set QT_INSTALL_DIR before the first configure, an error will be noted**. Locate the `QT_INSTALL_DIR` variable in the list **after ticking the "Advanced" box next to the search bar**, and fill it up with the path to where you have installed Qt. For eg, on Windows with `aqtinstall` instructions given above, it would be `C:\src\OpenStudioApplication\build\Qt-install\6.6.1\msvc2019_64`. **Then hit configure again**.
 
 ![CMake QT_INSTALL_DIR](https://raw.githubusercontent.com/openstudiocoalition/OpenStudioApplication/develop/developer/doc/Wiki/Cmake-QT_INSTALL_DIR.png)
 
@@ -145,10 +145,10 @@ Configure build options and generate.  Certain configuration options may require
 
 ### Windows
 
-Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.1.1/QtInstallerFramework-windows-x86-4.1.1.exe)
+Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.6.1/QtInstallerFramework-windows-x64-4.6.1.exe)
 
 ### Linux
-Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.1.1/QtInstallerFramework-linux-x64-4.1.1.run)
+Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.6.1/QtInstallerFramework-linux-x64-4.6.1.run)
 
 ### Mac
-Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.1.1/QtInstallerFramework-macOS-x86_64-4.1.1.dmg)
+Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.6.1/QtInstallerFramework-macOS-x64-4.6.1.dmg)
