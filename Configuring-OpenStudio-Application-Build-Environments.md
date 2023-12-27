@@ -90,14 +90,13 @@ Ubuntu 22.04 is the primary version of Linux supported.  To install build depend
 
 
 ```shell
+sudo apt update
 sudo apt install build-essential git cmake-curses-gui cmake-gui libssl-dev libxt-dev \
     libncurses5-dev libgl1-mesa-dev autoconf libexpat1-dev libpng-dev libfreetype6-dev \
     libdbus-glib-1-dev libglib2.0-dev libfontconfig1-dev libxi-dev libxrender-dev \
     libgeographic-dev libicu-dev chrpath bison libffi-dev libgdbm-dev libqdbm-dev \
-    libreadline-dev libyaml-dev libharfbuzz-dev libgmp-dev patchelf python-pip
-
-mesa-common-dev libglu1-mesa-dev patchelf ninja-build libxkbcommon-x11-dev libgl1-mesa-dev chrpath
-
+    libreadline-dev libyaml-dev libharfbuzz-dev libgmp-dev patchelf python-pip \
+    mesa-common-dev patchelf ninja-build libxkbcommon-x11-dev 
 ```
  
 ----
