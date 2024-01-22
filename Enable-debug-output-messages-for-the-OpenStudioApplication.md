@@ -13,7 +13,7 @@ On Unix (mac/Ubuntu), launch in a terminal via `OPENSTUDIO_APPLICATION_DEBUG=1 .
 ```
 $env:OPENSTUDIO_APPLICATION_DEBUG=1
 $env:QT_DEBUG_PLUGINS=1
-& c:\openstudioapplication-1.7.0-rc2\bin\OpenStudioApp.exe | Out-Default
+& c:\openstudioapplication-1.7.0-rc2\bin\OpenStudioApp.exe 2>&1 | Out-Default
 ```
 
 #### cmd.exe
