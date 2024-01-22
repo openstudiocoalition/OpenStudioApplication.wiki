@@ -8,6 +8,14 @@ On Unix (mac/Ubuntu), launch in a terminal via `OPENSTUDIO_APPLICATION_DEBUG=1 .
 
 ### Windows
 
+#### Powershell
+
+```
+$env:OPENSTUDIO_APPLICATION_DEBUG=1
+$env:QT_DEBUG_PLUGINS=1
+& c:\openstudioapplication-1.7.0-rc2\bin\OpenStudioApp.exe | Out-Default
+```
+
 #### cmd.exe
 
 On Windows, using the built-in cmd.exe (or powershell) you have to redirect to a file.
