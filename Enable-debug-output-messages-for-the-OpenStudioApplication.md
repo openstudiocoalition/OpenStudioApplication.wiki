@@ -4,7 +4,11 @@ Note that you can also do exactly the same thing without the `OPENSTUDIO_APPLICA
 
 ## Unix
 
-On Unix (mac/Ubuntu), launch in a terminal via `OPENSTUDIO_APPLICATION_DEBUG=1 ./OpenStudioApp`. The messages will be sent to the console.
+On Unix, launch in a terminal via `OPENSTUDIO_APPLICATION_DEBUG=1 ./OpenStudioApp`. The messages will be sent to the console.
+
+## Mac
+
+On Mac, launch in a terminal in your Application's directory (e.g. /Applications/OpenStudioApplication-1.7.0/) via `OPENSTUDIO_APPLICATION_DEBUG=1 ./OpenStudioApp.app/Contents/MacOS/OpenStudioApp`. The messages will be sent to the console.
 
 ### Windows
 
