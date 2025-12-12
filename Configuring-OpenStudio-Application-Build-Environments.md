@@ -26,9 +26,9 @@ This is the fastest, most reliable method of getting a working OpenStudio build.
 
 ### Conan
 
-We are now using [conan](https://conan.io/) to manage build dependencies. To install conan you need to install python (install version 3 or greater) and `pip install conan` or `sudo pip install conan`, and make sure that your python bin dir is in your path. After that the rest of it should be automatic.
+We are now using [conan](https://conan.io/) to manage build dependencies. To install conan you need to install python (install version 3 or greater, ideally 3.12.2) and `pip install conan`, and make sure that your python bin dir is in your path. After that the rest of it should be automatic.
 
-Information on maintaining conan packages for OpenStudio is in [conan-openstudio-ruby](https://github.com/NREL/conan-openstudio-ruby/). The NREL OpenStudio packages are distributed through (bintray)[https://bintray.com/commercialbuilding/nrel].
+Information on maintaining conan packages for OpenStudio is in [conan-openstudio-ruby](https://github.com/NREL/conan-openstudio-ruby/). The NREL OpenStudio packages are distributed through [NREL artifactory](https://conan.openstudio.net).
 
 #### Qt
 
