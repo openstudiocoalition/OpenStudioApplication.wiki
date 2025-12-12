@@ -1,5 +1,13 @@
 > [Wiki](Home) ▸ **Configuring OpenStudio Application Build Environments**
 
+## Up to date demonstration
+
+You should refer to BUILDING.md at root
+
+* [BUILDING.md](https://github.com/openstudiocoalition/OpenStudioApplication/blob/develop/BUILDING.md)
+* The [app_build.yml](https://github.com/openstudiocoalition/OpenStudioApplication/blob/develop/.github/workflows/app_build.yml) Github Actions workflow
+
+
 ## Contents
 
 **Building OpenStudio Application**:
@@ -24,13 +32,13 @@ Information on maintaining conan packages for OpenStudio is in [conan-openstudio
 
 #### Qt
 
-We are no longer downloading Qt via CMake, and you will need to install Qt 6.6.1 manually via the [online installer](https://www.qt.io/download-qt-installer) or via an automated tool such as [aqtinstall](https://github.com/miurahr/aqtinstall) (Note that by using this tool, you agree to the Qt License agreement).
+We are no longer downloading Qt via CMake, and you will need to install Qt 6.5.2 manually via the [online installer](https://www.qt.io/download-qt-installer) or via an automated tool such as [aqtinstall](https://github.com/miurahr/aqtinstall) (Note that by using this tool, you agree to the Qt License agreement).
 
 **Using the Online Installer**:
 
 Install the open source edition of Qt via the [online installer](https://www.qt.io/download-qt-installer). You will need to register for a free account on Qt's website too.
 
-In the installer: make sure to select Qt 6.6.1 with the "Desktop XXX 64 bit" (eg: msvc, gcc) + "Qt WebEngine" + +"Qt Positioning" + "Qt 5 Compatibility Module" at least. While you're at it, under "Developer and Designer Tools", tick the "Qt Installer Framework 4.6" (or whichever version is current) so you can build installer packages. 
+In the installer: make sure to select Qt 6.5.2 with the "Desktop XXX 64 bit" (eg: msvc, gcc) + "Qt WebEngine" + +"Qt Positioning" + "Qt 5 Compatibility Module" at least. While you're at it, under "Developer and Designer Tools", tick the "Qt Installer Framework 4.6" (or whichever version is current) so you can build installer packages. 
 
 **Using aqtinstall**:
 
@@ -39,13 +47,13 @@ The best source for `aqtinstall` is the Github Actions workflow we use (cf [app_
 ```
 cd C:\src\OpenStudioApplication
 pip3 install aqtinstall
-aqt install --outputdir ./build/Qt-install/ 6.6.1 windows desktop win64_msvc2019_64 -m qtwebchannel qtwebengine qtwebview qt5compat qtpositioning
+aqt install --outputdir ./build/Qt-install/ 6.5.2 windows desktop win64_msvc2019_64 -m qtwebchannel qtwebengine qtwebview qt5compat qtpositioning
 ```
 
 
 ## Windows
 
-Install [Visual Studio 2019](https://docs.microsoft.com/en-us/visualstudio/releases/2019/release-notes), [CMake 3.15 or greater](https://cmake.org/download/) (prefer latest, 3.28.1 as of this writing), and [Git for windows](https://git-scm.com/download/win). Install **conan** (see section above), and optionally QtIFW (to build installers, see section below).  
+Install [Visual Studio 2022](https://docs.microsoft.com/en-us/visualstudio/releases/2022/release-notes), [CMake 3.15 or greater](https://cmake.org/download/) (prefer latest, 4.2.1 as of this writing), and [Git for windows](https://git-scm.com/download/win). Install **conan** (see section above), and optionally QtIFW (to build installers, see section below).  
 
 Set the `PreferredToolArchitecture` environment variable to `x64` (this is the default anyways in MSVC 2019), this will use 64 bit compiler tools and performs much better (you may still create 32 bit builds with the 64 bit compiler tools).
 
@@ -61,8 +69,10 @@ mkdir src
 cd src
 git clone https://github.com/openstudiocoalition/OpenStudioApplication.git
 cd OpenStudioApplication
-mkdir build/
-# Then configure using CMake-GUI
+conan install . --output-folder=./build --build=missing -c tools.cmake.cmaketoolchain:generator=Ninja -s compiler.cppstd=20 -s build_type=Release
+cmake --preset conan-release
+
+# Then you can tweak configure using CMake-GUI
 ```
 
 Then configure using CMake-GUI
@@ -82,11 +92,11 @@ In CMake-GUI:
 
 ![CMake QT_INSTALL_DIR](https://raw.githubusercontent.com/openstudiocoalition/OpenStudioApplication/develop/developer/doc/Wiki/Cmake-QT_INSTALL_DIR.png)
 
-Tweaks options as needed, hit configure until you can click "Generate". When Generating is done, you can open the solution placed in `./build` in Microsoft Visual Studio 2019.
+Tweaks options as needed, hit configure until you can click "Generate". When Generating is done, you can open the solution placed in `./build` in Microsoft Visual Studio 2022.
 
 ## Linux
 
-Ubuntu 22.04 is the primary version of Linux supported.  To install build dependencies:
+Ubuntu 24.04 is the primary version of Linux supported.  To install build dependencies:
 
 
 ```shell
@@ -108,7 +118,7 @@ Install CMake.
 Old way: manual build:
 
 ```shell
-CMAKE_VERSION=3.20.3 # Update with latest by checking https://cmake.org/download/
+CMAKE_VERSION=4.2.1 # Update with latest by checking https://cmake.org/download/
 wget https://github.com/Kitware/CMake/releases/download/v$CMAKE_VERSION/cmake-$CMAKE_VERSION.tar.gz
 tar xfz cmake-$CMAKE_VERSION.tar.gz
 cd cmake-$CMAKE_VERSION
@@ -119,7 +129,7 @@ sudo make install
   
 ## Mac
 
-Install Xcode and [CMake](https://cmake.org/download/).
+Install Xcode Command Line Tools and [CMake](https://cmake.org/download/).
 
 Clone the OpenStudio repository, launch the CMake GUI, and select the source and build directories.  Configure build options and press generate.  Certain configuration options may require installation of additional dependencies, these are documented below. After generating, change directories into the build directory and run `make -j$(nproc)`.
 
@@ -130,25 +140,15 @@ Clone the OpenStudio repository, create a build directory, and run ccmake:
 ```shell
 git clone https://github.com/NREL/OpenStudioApplication.git
 cd OpenStudioApplication
-mkdir build
-cd build
-ccmake -DCMAKE_BUILD_TYPE=Release ../
+conan install . --output-folder=../OSApp-build-release --build=missing -c tools.cmake.cmaketoolchain:generator=Ninja -s compiler.cppstd=20 -s build_type=Release
+cmake --preset conan-release \
+  -DQT_INSTALL_DIR:PATH=/opt/Qt/6.5.2/gcc_64 \
+  -DBUILD_PACKAGE:BOOL=ON
 ```
-You can also specify build options using CMake args. For example, if you wanted to build a debug version, you can specify this. 
-
-`ccmake -DCMAKE_BUILD_TYPE=Debug ../`
 
 
 Configure build options and generate.  Certain configuration options may require installation of additional dependencies, these are documented below.  After generating, change directories into the build directory and run `make`.  
 
 ## Building Installer Packages
 
-### Windows
-
-Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.6.1/QtInstallerFramework-windows-x64-4.6.1.exe)
-
-### Linux
-Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.6.1/QtInstallerFramework-linux-x64-4.6.1.run)
-
-### Mac
-Install [QtIFW](https://download.qt.io/official_releases/qt-installer-framework/4.6.1/QtInstallerFramework-macOS-x64-4.6.1.dmg)
+You should install QtIFW, via the Qt Online Installer or going to the https://download.qt.io/official_releases/qt-installer-framework/ page, or via aqtinstall.
